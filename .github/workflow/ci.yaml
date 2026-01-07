@@ -1,0 +1,38 @@
+name: CI Check
+
+# When does the robot wake up?
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. The robot downloads your code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. The robot installs Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 3. The robot installs pnpm (since you use it)
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      # 4. The robot installs your dependencies
+      - name: Install dependencies
+        run: pnpm install
+
+      # 5. The robot runs the TypeScript compiler
+      # If this fails, the whole process turns Red/Failed
+      - name: Run Build
+        run: pnpm build
